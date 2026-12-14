@@ -247,7 +247,7 @@ public class WalkingShoe : MonoBehaviour
         curState = ShoeStates.Lowering;
         spriteRend.color = GetColorWithAlpha(spriteRend.color, 1);
         ShowShoe();
-        rBody.velocity = Vector3.zero;
+        rBody.linearVelocity = Vector2.zero;
         StartCoroutine(LowerShoe(loweringAndRaisingDuration));
     }
     public void SetStompingState()
@@ -257,7 +257,7 @@ public class WalkingShoe : MonoBehaviour
         curState = ShoeStates.Stomping;
         animator.SetTrigger("stomp");
         audioS.Play();
-        rBody.velocity = Vector3.zero;
+        rBody.linearVelocity = Vector2.zero;
         steps++;
     }
     private void ShowShadow()
@@ -276,10 +276,8 @@ public class WalkingShoe : MonoBehaviour
         {      
             if (curState == ShoeStates.Stomping)
             {
-                if(col.GetComponent<Ant>() != null) 
-                    col.GetComponent<Ant>().LoseAnt();
-                if (col.GetComponent<MasterAnt>() != null)
-                    col.GetComponent<MasterAnt>().LoseAnt();
+                if (col.TryGetComponent<Ant>(out var ant))
+                    ant.LoseAnt();
             }
         }
     }

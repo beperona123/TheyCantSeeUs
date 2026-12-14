@@ -14,7 +14,7 @@ public class Pushable : MonoBehaviour
     {
 
         rBody = GetComponent<Rigidbody2D>();
-        rBody.isKinematic = true;
+        rBody.bodyType = RigidbodyType2D.Kinematic;
         rBody.useFullKinematicContacts = true;
         col = GetComponent<Collider2D>();
     }
@@ -22,7 +22,7 @@ public class Pushable : MonoBehaviour
     {
         if (numberOfAnts >= antsToPush)
         {
-            rBody.isKinematic = false;
+            rBody.bodyType = RigidbodyType2D.Dynamic;
             return true;
            
         }
@@ -35,9 +35,9 @@ public class Pushable : MonoBehaviour
 
     public void Stop()
     {
-        rBody.velocity = Vector2.zero;
+        rBody.linearVelocity = Vector2.zero;
         rBody.angularVelocity = 0;
-        rBody.isKinematic = true;
+        rBody.bodyType = RigidbodyType2D.Kinematic;
         rBody.useFullKinematicContacts = true;
     }
 }

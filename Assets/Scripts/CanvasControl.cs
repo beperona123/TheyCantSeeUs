@@ -16,7 +16,7 @@ public class CanvasControl : MonoBehaviour
             canvasGroup = GetComponent<CanvasGroup>();
         }
 
-        // Inicie o processo após o atraso especificado
+        // Inicie o processo apÃ³s o atraso especificado
         Invoke("StartFadeOut", delayBeforeFade);
     }
 
