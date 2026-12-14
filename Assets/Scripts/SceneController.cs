@@ -3,57 +3,71 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class SceneController : MonoBehaviour
+namespace TheyCantSeeUs
 {
-    public float delayBeforeTransition = 7.0f;
-    public float fadeDuration = 3.0f;
-    private bool canTransition = false;
-    private bool isFading = false;
-    private Image image;
-
-    private void Start()
+    /// <summary>
+    /// Waits for the title intro to finish, then fades to black and loads the Game scene on Enter.
+    /// </summary>
+    public class SceneController : MonoBehaviour
     {
-        image = GetComponentInChildren<Image>();
-        
-        StartCoroutine(EnableTransition());
-    }
+        private const float PostFadeLoadDelaySeconds = 3.0f;
 
-    private IEnumerator EnableTransition()
-    {
-        yield return new WaitForSeconds(delayBeforeTransition);
-        canTransition = true;
-    }
+        [SerializeField] private float delayBeforeTransition = 7.0f;
+        [SerializeField] private float fadeDuration = 3.0f;
 
-    private void Update()
-    {
-        if (canTransition && Input.GetKeyDown(KeyCode.Return) && !isFading)
+        private Image image;
+        private bool canTransition;
+        private bool isFading;
+
+        private void Awake()
         {
-            StartCoroutine(FadeOutAndLoadScene());
-        }
-    }
-
-    private IEnumerator FadeOutAndLoadScene()
-    {
-        isFading = true;
-        float timer = 0f;
-        Color startColor = image.color;
-        Color endColor = Color.black;
-
-        while (timer < fadeDuration)
-        {
-            timer += Time.deltaTime;
-            float progress = timer / fadeDuration;
-            image.color = Color.Lerp(startColor, endColor, progress);
-            yield return null;
+            image = GetComponentInChildren<Image>();
         }
 
-        // Certifique-se de que a cor seja completamente preta no final do fade-out.
-        image.color = endColor;
+        private void Start()
+        {
+            StartCoroutine(EnableTransition());
+        }
 
-        // Aguarde 3 segundos antes de mudar de cena.
-        yield return new WaitForSeconds(3.0f);
+        private IEnumerator EnableTransition()
+        {
+            yield return new WaitForSeconds(delayBeforeTransition);
+            canTransition = true;
+        }
 
-        // Carregue a cena "Game".
-        SceneManager.LoadScene("Game");
+        private void Update()
+        {
+            if (canTransition && Input.GetKeyDown(KeyCode.Return) && !isFading)
+            {
+                StartCoroutine(FadeOutAndLoadScene());
+            }
+        }
+
+        private IEnumerator FadeOutAndLoadScene()
+        {
+            isFading = true;
+
+            if (image != null)
+            {
+                Color startColor = image.color;
+                Color endColor = Color.black;
+
+                if (fadeDuration > 0f)
+                {
+                    float timer = 0f;
+                    while (timer < fadeDuration)
+                    {
+                        timer += Time.deltaTime;
+                        image.color = Color.Lerp(startColor, endColor, timer / fadeDuration);
+                        yield return null;
+                    }
+                }
+
+                image.color = endColor;
+            }
+
+            yield return new WaitForSeconds(PostFadeLoadDelaySeconds);
+            SceneManager.LoadScene(GameConstants.Scenes.Game);
+        }
     }
 }

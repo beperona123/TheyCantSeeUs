@@ -1,11 +1,17 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-public class BackToStart : MonoBehaviour
+
+namespace TheyCantSeeUs
 {
-   void GoBackToStart()
+    /// <summary>
+    /// Returns to the Start scene when the ending sequence finishes.
+    /// </summary>
+    public class BackToStart : MonoBehaviour
     {
-        SceneManager.LoadScene("Start");
+        // Invoked by an Animation Event at the end of Assets/Animations/End.anim.
+        public void GoBackToStart()
+        {
+            SceneManager.LoadScene(GameConstants.Scenes.Start);
+        }
     }
 }

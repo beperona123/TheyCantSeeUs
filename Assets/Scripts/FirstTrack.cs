@@ -1,66 +1,80 @@
 using System.Collections;
 using UnityEngine;
 
-public class FirstTrack : MonoBehaviour
+namespace TheyCantSeeUs
 {
-    public float fadeDuration = 2.0f; // Duração do fade em segundos
-    private AudioSource audioSource;
-    private float initialVolume;
-    private bool isFading = false;
-
-    private void Start()
+    /// <summary>
+    /// Fades in the title screen audio on start and fades it out when Enter is pressed.
+    /// </summary>
+    [RequireComponent(typeof(AudioSource))]
+    public class FirstTrack : MonoBehaviour
     {
-        audioSource = GetComponent<AudioSource>();
-        initialVolume = audioSource.volume;
-        audioSource.volume = 0; // Começa com o volume zero para o fade-in
-        audioSource.Play();
+        [SerializeField] private float fadeDuration = 2.0f;
 
-        // Inicia o fade-in
-        StartCoroutine(FadeIn());
-    }
+        private AudioSource audioSource;
+        private float initialVolume;
+        private bool isFading;
 
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Return) && !isFading)
+        private void Awake()
         {
-            // Inicia o fade-out quando o jogador pressionar Enter
-            StartCoroutine(FadeOut());
-        }
-    }
-
-    private IEnumerator FadeIn()
-    {
-        isFading = true;
-        float timer = 0f;
-
-        while (timer < fadeDuration)
-        {
-            timer += Time.deltaTime;
-            float volume = Mathf.Lerp(0f, initialVolume, timer / fadeDuration);
-            audioSource.volume = volume;
-            yield return null;
+            audioSource = GetComponent<AudioSource>();
         }
 
-        audioSource.volume = initialVolume;
-        isFading = false;
-    }
-
-    private IEnumerator FadeOut()
-    {
-        isFading = true;
-        float timer = 0f;
-        float currentVolume = audioSource.volume;
-
-        while (timer < fadeDuration)
+        private void Start()
         {
-            timer += Time.deltaTime;
-            float volume = Mathf.Lerp(currentVolume, 0f, timer / fadeDuration);
-            audioSource.volume = volume;
-            yield return null;
+            initialVolume = audioSource.volume;
+            audioSource.volume = 0f;
+            audioSource.Play();
+
+            StartCoroutine(FadeIn());
         }
 
-        audioSource.volume = 0f;
-        audioSource.Stop();
-        isFading = false;
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Return) && !isFading)
+            {
+                StartCoroutine(FadeOut());
+            }
+        }
+
+        private IEnumerator FadeIn()
+        {
+            isFading = true;
+
+            if (fadeDuration > 0f)
+            {
+                float timer = 0f;
+                while (timer < fadeDuration)
+                {
+                    timer += Time.deltaTime;
+                    audioSource.volume = Mathf.Lerp(0f, initialVolume, timer / fadeDuration);
+                    yield return null;
+                }
+            }
+
+            audioSource.volume = initialVolume;
+            isFading = false;
+        }
+
+        private IEnumerator FadeOut()
+        {
+            isFading = true;
+            float currentVolume = audioSource.volume;
+
+            if (fadeDuration > 0f)
+            {
+                float timer = 0f;
+                while (timer < fadeDuration)
+                {
+                    timer += Time.deltaTime;
+                    audioSource.volume = Mathf.Lerp(currentVolume, 0f, timer / fadeDuration);
+                    yield return null;
+                }
+            }
+
+            audioSource.volume = 0f;
+            audioSource.Stop();
+            isFading = false;
+        }
     }
 }

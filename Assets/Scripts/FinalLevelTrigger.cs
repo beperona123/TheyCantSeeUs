@@ -1,14 +1,19 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-public class FinalLevelTrigger : MonoBehaviour
+
+namespace TheyCantSeeUs
 {
-    private void OnTriggerEnter2D(Collider2D collision)
+    /// <summary>
+    /// Transitions to the final scene when the player reaches the level exit trigger.
+    /// </summary>
+    public class FinalLevelTrigger : MonoBehaviour
     {
-        if(collision.CompareTag("Player"))
+        private void OnTriggerEnter2D(Collider2D collision)
         {
-            SceneManager.LoadScene("FinalScene");
+            if (collision.CompareTag(GameConstants.Tags.Player))
+            {
+                SceneManager.LoadScene(GameConstants.Scenes.FinalScene);
+            }
         }
     }
 }
