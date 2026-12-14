@@ -1,50 +1,59 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class WalkingPersonSpawner : MonoBehaviour
+namespace TheyCantSeeUs
 {
-    [SerializeField]
-    private GameObject walkingPersonToSpawn;
-
-    [SerializeField]
-    private bool randomDelay;
-    private bool startedSpawn;
-    private float minRandomDelay;
-    private float maxRandomDelay;
-    [SerializeField]
-    private float delay;
-    [SerializeField]
-    private int maxStepsToDestroy;
-    void Start()
+    /// <summary>
+    /// Spawns a WalkingPerson prefab whenever the previous pedestrian finishes crossing.
+    /// </summary>
+    public class WalkingPersonSpawner : MonoBehaviour
     {
-        minRandomDelay = delay * 0.5f;
-        maxRandomDelay = delay * 2f;
-    }
+        [SerializeField] private GameObject walkingPersonToSpawn;
+        [SerializeField] private bool randomDelay;
+        [SerializeField] private float delay;
+        [SerializeField] private int maxStepsToDestroy;
 
-    void Update()
-    {
-        if(transform.childCount == 0 && !startedSpawn)
-        {
-            StartCoroutine(SpawnWalkingPerson());
-        }
-    }
+        private WaitForSeconds fixedDelayWait;
+        private float minRandomDelay;
+        private float maxRandomDelay;
+        private bool startedSpawn;
 
-    private IEnumerator SpawnWalkingPerson()
-    {
-        startedSpawn = true;
-        if(randomDelay)
+        private void Start()
         {
-            yield return new WaitForSeconds(Random.Range(minRandomDelay, maxRandomDelay));
+            minRandomDelay = delay * 0.5f;
+            maxRandomDelay = delay * 2f;
+            fixedDelayWait = new WaitForSeconds(delay);
         }
-        else
+
+        private void Update()
         {
-            yield return new WaitForSeconds(delay);
+            if (transform.childCount == 0 && !startedSpawn && walkingPersonToSpawn != null)
+            {
+                StartCoroutine(SpawnWalkingPerson());
+            }
         }
-      
-        var person = Instantiate(walkingPersonToSpawn, transform);
-        person.GetComponent<WalkingPerson>().SetMaxStepsToDestroy(maxStepsToDestroy);
-        startedSpawn = false;
-        person.transform.rotation = transform.rotation;
+
+        private IEnumerator SpawnWalkingPerson()
+        {
+            startedSpawn = true;
+
+            if (randomDelay)
+            {
+                yield return new WaitForSeconds(Random.Range(minRandomDelay, maxRandomDelay));
+            }
+            else
+            {
+                yield return fixedDelayWait;
+            }
+
+            GameObject person = Instantiate(walkingPersonToSpawn, transform);
+            if (person.TryGetComponent<WalkingPerson>(out var walkingPerson))
+            {
+                walkingPerson.SetMaxStepsToDestroy(maxStepsToDestroy);
+            }
+
+            person.transform.rotation = transform.rotation;
+            startedSpawn = false;
+        }
     }
 }

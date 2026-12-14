@@ -1,47 +1,65 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-public class ColisaoComPlayer : MonoBehaviour
+namespace TheyCantSeeUs
 {
-    public AudioSource clickSound;
-    public GameObject endOfTheWorldPanel;
-    public GameObject player;
-
-    private Animator endOfTheWorldAnimator;
-    private bool hasTriggered = false;
-
-    private void Start()
+    /// <summary>
+    /// Triggers the ending sequence when a pushable object reaches the final trigger zone.
+    /// </summary>
+    public class ColisaoComPlayer : MonoBehaviour
     {
-        // Obtém o componente Animator do painel End of the World
-        endOfTheWorldAnimator = endOfTheWorldPanel.GetComponent<Animator>();
-    }
+        private const float EndPanelDelaySeconds = 4f;
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (!hasTriggered && other.CompareTag("Pushable"))
+        [SerializeField] private AudioSource clickSound;
+        [SerializeField] private GameObject endOfTheWorldPanel;
+        [SerializeField] private GameObject player;
+
+        private Animator endOfTheWorldAnimator;
+        private bool hasTriggered;
+
+        private void Awake()
         {
-            // Ativa o objeto de som "Click"
-            clickSound.Play();
+            if (endOfTheWorldPanel != null)
+            {
+                endOfTheWorldAnimator = endOfTheWorldPanel.GetComponent<Animator>();
+            }
+        }
 
-            // Inicia uma contagem de tempo de 4 segundos para ativar o painel
-            Invoke("ActivateEndOfTheWorld", 4f);
-
-            // Desativa o objeto com a tag "Player"
-            player.SetActive(false);
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (hasTriggered || !other.CompareTag(GameConstants.Tags.Pushable))
+            {
+                return;
+            }
 
             hasTriggered = true;
+
+            if (clickSound != null)
+            {
+                clickSound.Play();
+            }
+
+            if (player != null)
+            {
+                player.SetActive(false);
+            }
+
+            StartCoroutine(ActivateEndOfTheWorldAfterDelay());
         }
-    }
 
-    private void ActivateEndOfTheWorld()
-    {
-        // Ativa o painel "End of the World"
-        endOfTheWorldPanel.SetActive(true);
+        private IEnumerator ActivateEndOfTheWorldAfterDelay()
+        {
+            yield return new WaitForSeconds(EndPanelDelaySeconds);
 
-        // Inicia a animação de fade in no painel
-        endOfTheWorldAnimator.SetTrigger("FadeIn");
+            if (endOfTheWorldPanel != null)
+            {
+                endOfTheWorldPanel.SetActive(true);
+            }
 
+            if (endOfTheWorldAnimator != null)
+            {
+                endOfTheWorldAnimator.SetTrigger(GameConstants.AnimatorParams.FadeIn);
+            }
+        }
     }
 }
