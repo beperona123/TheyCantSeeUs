@@ -1,38 +1,242 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-labelledby="ttl desc">
-<title id="ttl">Game loop de they cAN'T see Us</title><desc id="desc">Ciclo do jogo: sair da fresta, explorar o tapete, evitar passos e obstáculos, recrutar mais formigas, empurrar objetos pesados e alcançar o Salão Oval. Se um sapato esmagar a colônia, perde-se uma formiga ou a fase reinicia.</desc>
-<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;text-anchor:middle}.t{font-size:22px;font-weight:700;fill:#f2f4f8}.s{font-size:15px;fill:#b8c2d8}.n{font-size:20px;font-weight:700;fill:#f2f4f8}.bt{font-size:19px;font-weight:700;fill:#f2f4f8}.bs{font-size:14px;fill:#b8c2d8}.rt{font-size:15px;font-style:italic;text-anchor:start;fill:#d63a2f}.track{stroke-dasharray:3 10;animation:march 1.6s linear infinite}.retry{stroke-dasharray:6 7;animation:march 1.2s linear infinite}@keyframes march{to{stroke-dashoffset:-13}}@keyframes on1{0%,7.56%{fill:#d63a2f}8.46%,100%{fill:#0f1b38}}.c1{fill:#0f1b38;animation:on1 22.50s linear infinite}@keyframes nn1{0%,7.56%{fill:#ffffff}8.46%,100%{fill:#f2f4f8}}.m1{animation:nn1 22.50s linear infinite}@keyframes on2{0%,13.71%{fill:#0f1b38}14.61%,22.17%{fill:#d63a2f}23.07%,100%{fill:#0f1b38}}.c2{fill:#0f1b38;animation:on2 22.50s linear infinite}@keyframes nn2{0%,13.71%{fill:#f2f4f8}14.61%,22.17%{fill:#ffffff}23.07%,100%{fill:#f2f4f8}}.m2{animation:nn2 22.50s linear infinite}@keyframes on3{0%,28.33%{fill:#0f1b38}29.23%,36.78%{fill:#d63a2f}37.68%,100%{fill:#0f1b38}}.c3{fill:#0f1b38;animation:on3 22.50s linear infinite}@keyframes nn3{0%,28.33%{fill:#f2f4f8}29.23%,36.78%{fill:#ffffff}37.68%,100%{fill:#f2f4f8}}.m3{animation:nn3 22.50s linear infinite}@keyframes on4{0%,49.10%{fill:#0f1b38}50.00%,57.56%{fill:#d63a2f}58.46%,100%{fill:#0f1b38}}.c4{fill:#0f1b38;animation:on4 22.50s linear infinite}@keyframes nn4{0%,49.10%{fill:#f2f4f8}50.00%,57.56%{fill:#ffffff}58.46%,100%{fill:#f2f4f8}}.m4{animation:nn4 22.50s linear infinite}@keyframes on5{0%,63.71%{fill:#0f1b38}64.61%,72.17%{fill:#d63a2f}73.07%,100%{fill:#0f1b38}}.c5{fill:#0f1b38;animation:on5 22.50s linear infinite}@keyframes nn5{0%,63.71%{fill:#f2f4f8}64.61%,72.17%{fill:#ffffff}73.07%,100%{fill:#f2f4f8}}.m5{animation:nn5 22.50s linear infinite}@keyframes on6{0%,78.33%{fill:#0f1b38}79.23%,86.78%{fill:#d63a2f}87.68%,100%{fill:#0f1b38}}.c6{fill:#0f1b38;animation:on6 22.50s linear infinite}@keyframes nn6{0%,78.33%{fill:#f2f4f8}79.23%,86.78%{fill:#ffffff}87.68%,100%{fill:#f2f4f8}}.m6{animation:nn6 22.50s linear infinite}@media (prefers-reduced-motion:reduce){.track,.retry,.c1,.c2,.c3,.c4,.c5,.c6,.m1,.m2,.m3,.m4,.m5,.m6{animation:none!important}}</style>
-<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d63a2f"/></marker></defs>
-<path d="M330 130 L950 130 A110 110 0 0 1 950 350 L250 350 A110 110 0 0 1 250 130 Z" fill="none" stroke="#2d4478" stroke-width="3" stroke-linecap="round" class="track"/>
-<line x1="600" y1="319" x2="600" y2="280" stroke="#d63a2f" stroke-width="2.5" stroke-linecap="round" class="retry" marker-end="url(#ar)"/>
-<rect x="455" y="190" width="290" height="84" rx="14" fill="#0f1b38" stroke="#d63a2f" stroke-width="2.5"/>
-<text x="600" y="220" class="bt">Pisado por um sapato</text>
-<text x="600" y="242" class="bs">perde a última formiga da fila</text>
-<text x="600" y="260" class="bs">ou reinicia a fase ao zerar</text>
-<path d="M745 224 C 820 224, 850 192, 866 161" fill="none" stroke="#d63a2f" stroke-width="2.5" stroke-linecap="round" class="retry" marker-end="url(#ar)"/>
-<text x="764" y="258" class="rt">tenta de novo</text>
-<circle cx="330" cy="130" r="27" class="c1" stroke="#d63a2f" stroke-width="3"/><text x="330" y="137" class="n m1">1</text>
-<text x="330" y="51" class="t">Sair da fresta</text>
-<text x="330" y="73" class="s">a formiga líder entra</text>
-<text x="330" y="91" class="s">no tapete sem ser vista</text>
-<circle cx="600" cy="130" r="27" class="c2" stroke="#d63a2f" stroke-width="3"/><text x="600" y="137" class="n m2">2</text>
-<text x="600" y="51" class="t">Desviar de passos</text>
-<text x="600" y="73" class="s">ler sombras no chão</text>
-<text x="600" y="91" class="s">antes do sapato pisar</text>
-<circle cx="870" cy="130" r="27" class="c3" stroke="#d63a2f" stroke-width="3"/><text x="870" y="137" class="n m3">3</text>
-<text x="870" y="51" class="t">Recrutar formigas</text>
-<text x="870" y="73" class="s">aumentar a colônia</text>
-<text x="870" y="91" class="s">para ganhar força</text>
-<circle cx="870" cy="350" r="27" class="c4" stroke="#d63a2f" stroke-width="3"/><text x="870" y="357" class="n m4">4</text>
-<text x="870" y="411" class="t">Coletar açúcar</text>
-<text x="870" y="433" class="s">ganhar impulso temporário</text>
-<text x="870" y="451" class="s">entre os obstáculos</text>
-<circle cx="600" cy="350" r="27" class="c5" stroke="#d63a2f" stroke-width="3"/><text x="600" y="357" class="n m5">5</text>
-<text x="600" y="411" class="t">Empurrar objetos</text>
-<text x="600" y="433" class="s">mover bloqueios pesados</text>
-<text x="600" y="451" class="s">com força suficiente</text>
-<circle cx="330" cy="350" r="27" class="c6" stroke="#d63a2f" stroke-width="3"/><text x="330" y="357" class="n m6">6</text>
-<text x="330" y="411" class="t">Alcançar o final</text>
-<text x="330" y="433" class="s">chegar ao Salão Oval</text>
-<text x="330" y="451" class="s">e acionar o botão</text>
-<circle r="8" fill="#d63a2f" stroke="#f2f4f8" stroke-width="2.5"><animateMotion dur="22.50s" repeatCount="indefinite" path="M330 130 L950 130 A110 110 0 0 1 950 350 L250 350 A110 110 0 0 1 250 130 Z" calcMode="linear" keyPoints="0.00000;0.00000;0.12912;0.12912;0.25823;0.25823;0.50000;0.50000;0.62912;0.62912;0.75823;0.75823;1.00000" keyTimes="0.00000;0.07555;0.14614;0.22169;0.29228;0.36783;0.50000;0.57555;0.64614;0.72169;0.79228;0.86783;1.00000"/></circle>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="Game loop de they cAN'T see Us">
+  <title>Game loop de they cAN'T see Us</title>
+  <desc>Ciclo do jogo: sair da fresta, desviar de passos, recrutar formigas, coletar açúcar, empurrar objetos e alcançar o Salão Oval. Se um sapato pisar na colônia, perde-se uma formiga ou a fase reinicia.</desc>
+
+  <!-- Clean single-line circuit track -->
+  <path id="ant-track" d="M325 124 L964 124 A104 104 0 0 1 964 332 L236 332 A104 104 0 0 1 236 124 Z" fill="none" stroke="#293b60" stroke-width="3"/>
+
+  <!-- Step nodes 1..6 -->
+  <g>
+    <rect x="302" y="101" width="46" height="46" rx="3" fill="#0f172a" stroke="#364f82" stroke-width="2">
+      <animate attributeName="fill" values="#0f172a;#0f172a;#3b72e6;#3b72e6;#0f172a;#0f172a" keyTimes="0;0.0000;0.0000;0.0763;0.0843;1" dur="21.62s" repeatCount="indefinite"/>
+      <animate attributeName="stroke" values="#364f82;#364f82;#3b72e6;#3b72e6;#364f82;#364f82" keyTimes="0;0.0000;0.0000;0.0763;0.0843;1" dur="21.62s" repeatCount="indefinite"/>
+    </rect>
+    <text x="325" y="131" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#dce5f7">1
+      <animate attributeName="fill" values="#dce5f7;#dce5f7;#ffffff;#ffffff;#dce5f7;#dce5f7" keyTimes="0;0.0000;0.0000;0.0763;0.0843;1" dur="21.62s" repeatCount="indefinite"/>
+    </text>
+    <text x="325" y="60" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15.5" font-weight="600" fill="#f0f4fc">Sair da fresta</text>
+    <text x="325" y="80" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#9fb0cf">a formiga líder entra</text>
+    <text x="325" y="97" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#9fb0cf">no tapete sem ser vista</text>
+  </g>
+  <g>
+    <rect x="577" y="101" width="46" height="46" rx="3" fill="#0f172a" stroke="#364f82" stroke-width="2">
+      <animate attributeName="fill" values="#0f172a;#0f172a;#3b72e6;#3b72e6;#0f172a;#0f172a" keyTimes="0;0.1390;0.1470;0.2233;0.2313;1" dur="21.62s" repeatCount="indefinite"/>
+      <animate attributeName="stroke" values="#364f82;#364f82;#3b72e6;#3b72e6;#364f82;#364f82" keyTimes="0;0.1390;0.1470;0.2233;0.2313;1" dur="21.62s" repeatCount="indefinite"/>
+    </rect>
+    <text x="600" y="131" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#dce5f7">2
+      <animate attributeName="fill" values="#dce5f7;#dce5f7;#ffffff;#ffffff;#dce5f7;#dce5f7" keyTimes="0;0.1390;0.1470;0.2233;0.2313;1" dur="21.62s" repeatCount="indefinite"/>
+    </text>
+    <text x="600" y="60" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15.5" font-weight="600" fill="#f0f4fc">Desviar de passos</text>
+    <text x="600" y="80" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#9fb0cf">ler sombras no chão</text>
+    <text x="600" y="97" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#9fb0cf">antes do sapato pisar</text>
+  </g>
+  <g>
+    <rect x="852" y="101" width="46" height="46" rx="3" fill="#0f172a" stroke="#364f82" stroke-width="2">
+      <animate attributeName="fill" values="#0f172a;#0f172a;#3b72e6;#3b72e6;#0f172a;#0f172a" keyTimes="0;0.2860;0.2940;0.3703;0.3783;1" dur="21.62s" repeatCount="indefinite"/>
+      <animate attributeName="stroke" values="#364f82;#364f82;#3b72e6;#3b72e6;#364f82;#364f82" keyTimes="0;0.2860;0.2940;0.3703;0.3783;1" dur="21.62s" repeatCount="indefinite"/>
+    </rect>
+    <text x="875" y="131" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#dce5f7">3
+      <animate attributeName="fill" values="#dce5f7;#dce5f7;#ffffff;#ffffff;#dce5f7;#dce5f7" keyTimes="0;0.2860;0.2940;0.3703;0.3783;1" dur="21.62s" repeatCount="indefinite"/>
+    </text>
+    <text x="875" y="60" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15.5" font-weight="600" fill="#f0f4fc">Recrutar formigas</text>
+    <text x="875" y="80" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#9fb0cf">aumentar a colônia</text>
+    <text x="875" y="97" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#9fb0cf">para ganhar força</text>
+  </g>
+  <g>
+    <rect x="852" y="309" width="46" height="46" rx="3" fill="#0f172a" stroke="#364f82" stroke-width="2">
+      <animate attributeName="fill" values="#0f172a;#0f172a;#3b72e6;#3b72e6;#0f172a;#0f172a" keyTimes="0;0.4920;0.5000;0.5763;0.5843;1" dur="21.62s" repeatCount="indefinite"/>
+      <animate attributeName="stroke" values="#364f82;#364f82;#3b72e6;#3b72e6;#364f82;#364f82" keyTimes="0;0.4920;0.5000;0.5763;0.5843;1" dur="21.62s" repeatCount="indefinite"/>
+    </rect>
+    <text x="875" y="339" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#dce5f7">4
+      <animate attributeName="fill" values="#dce5f7;#dce5f7;#ffffff;#ffffff;#dce5f7;#dce5f7" keyTimes="0;0.4920;0.5000;0.5763;0.5843;1" dur="21.62s" repeatCount="indefinite"/>
+    </text>
+    <text x="875" y="382" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15.5" font-weight="600" fill="#f0f4fc">Coletar açúcar</text>
+    <text x="875" y="402" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#9fb0cf">ganhar impulso temporário</text>
+    <text x="875" y="419" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#9fb0cf">entre os obstáculos</text>
+  </g>
+  <g>
+    <rect x="577" y="309" width="46" height="46" rx="3" fill="#0f172a" stroke="#364f82" stroke-width="2">
+      <animate attributeName="fill" values="#0f172a;#0f172a;#3b72e6;#3b72e6;#0f172a;#0f172a" keyTimes="0;0.6390;0.6470;0.7233;0.7313;1" dur="21.62s" repeatCount="indefinite"/>
+      <animate attributeName="stroke" values="#364f82;#364f82;#3b72e6;#3b72e6;#364f82;#364f82" keyTimes="0;0.6390;0.6470;0.7233;0.7313;1" dur="21.62s" repeatCount="indefinite"/>
+    </rect>
+    <text x="600" y="339" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#dce5f7">5
+      <animate attributeName="fill" values="#dce5f7;#dce5f7;#ffffff;#ffffff;#dce5f7;#dce5f7" keyTimes="0;0.6390;0.6470;0.7233;0.7313;1" dur="21.62s" repeatCount="indefinite"/>
+    </text>
+    <text x="600" y="382" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15.5" font-weight="600" fill="#f0f4fc">Empurrar objetos</text>
+    <text x="600" y="402" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#9fb0cf">mover bloqueios pesados</text>
+    <text x="600" y="419" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#9fb0cf">com força suficiente</text>
+  </g>
+  <g>
+    <rect x="302" y="309" width="46" height="46" rx="3" fill="#0f172a" stroke="#364f82" stroke-width="2">
+      <animate attributeName="fill" values="#0f172a;#0f172a;#3b72e6;#3b72e6;#0f172a;#0f172a" keyTimes="0;0.7860;0.7940;0.8703;0.8783;1" dur="21.62s" repeatCount="indefinite"/>
+      <animate attributeName="stroke" values="#364f82;#364f82;#3b72e6;#3b72e6;#364f82;#364f82" keyTimes="0;0.7860;0.7940;0.8703;0.8783;1" dur="21.62s" repeatCount="indefinite"/>
+    </rect>
+    <text x="325" y="339" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="19" font-weight="700" fill="#dce5f7">6
+      <animate attributeName="fill" values="#dce5f7;#dce5f7;#ffffff;#ffffff;#dce5f7;#dce5f7" keyTimes="0;0.7860;0.7940;0.8703;0.8783;1" dur="21.62s" repeatCount="indefinite"/>
+    </text>
+    <text x="325" y="382" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="15.5" font-weight="600" fill="#f0f4fc">Alcançar o final</text>
+    <text x="325" y="402" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#9fb0cf">chegar ao Salão Oval</text>
+    <text x="325" y="419" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="13" fill="#9fb0cf">e acionar o botão</text>
+  </g>
+
+  <!-- Fail state note -->
+  <g transform="translate(430, 188)">
+    <rect x="0" y="0" width="340" height="78" rx="4" fill="#141c2f" stroke="#5a2a2e" stroke-width="1.5"/>
+    <text x="170" y="27" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="14.5" font-weight="600" fill="#e05248">Pisado por um sapato</text>
+    <text x="170" y="47" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12.5" fill="#a6b4cc">perde a última formiga da fila</text>
+    <text x="170" y="64" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12.5" fill="#a6b4cc">ou reinicia a fase ao zerar</text>
+  </g>
+
+  <!-- Pixel-art ant from formiga_Idle.png crawling along the loop -->
+  <g>
+    <g>
+      <rect x="-15.50" y="-10.85" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-13.95" y="-9.30" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="9.30" y="-9.30" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-15.50" y="-7.75" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-13.95" y="-7.75" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-12.40" y="-7.75" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-10.85" y="-7.75" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-1.55" y="-7.75" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="7.75" y="-7.75" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="15.50" y="-7.75" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-17.05" y="-6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-15.50" y="-6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-13.95" y="-6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-12.40" y="-6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-10.85" y="-6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-9.30" y="-6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-3.10" y="-6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="6.20" y="-6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="13.95" y="-6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="17.05" y="-6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-18.60" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-17.05" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-15.50" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-13.95" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-12.40" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-10.85" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-9.30" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-7.75" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-1.55" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="1.55" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="3.10" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="4.65" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="9.30" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="10.85" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="12.40" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="18.60" y="-4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-20.15" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-18.60" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-17.05" y="-3.10" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="-15.50" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-13.95" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-12.40" y="-3.10" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="-10.85" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-9.30" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-7.75" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-6.20" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-4.65" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-3.10" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="0.00" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="1.55" y="-3.10" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="3.10" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="4.65" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="7.75" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="9.30" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="10.85" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="12.40" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="13.95" y="-3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="15.50" y="-3.10" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="-20.15" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-18.60" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-17.05" y="-1.55" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="-15.50" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-13.95" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-12.40" y="-1.55" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="-10.85" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-9.30" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-7.75" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-6.20" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-4.65" y="-1.55" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="-3.10" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-1.55" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="0.00" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="1.55" y="-1.55" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="3.10" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="4.65" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="6.20" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="7.75" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="9.30" y="-1.55" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="10.85" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="12.40" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="13.95" y="-1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-18.60" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-17.05" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-15.50" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-13.95" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-12.40" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-10.85" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-9.30" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-7.75" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-6.20" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-4.65" y="0.00" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="-3.10" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-1.55" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="0.00" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="1.55" y="0.00" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="3.10" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="4.65" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="6.20" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="7.75" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="9.30" y="0.00" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="10.85" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="12.40" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="13.95" y="0.00" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-17.05" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-15.50" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-13.95" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-12.40" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-10.85" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-9.30" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-6.20" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-4.65" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-3.10" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="0.00" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="1.55" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="3.10" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="4.65" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="7.75" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="9.30" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="10.85" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="12.40" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="13.95" y="1.55" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="15.50" y="1.55" width="1.63" height="1.63" fill="#d99b66"/>
+      <rect x="-15.50" y="3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-13.95" y="3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-12.40" y="3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-10.85" y="3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-1.55" y="3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="4.65" y="3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="9.30" y="3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="10.85" y="3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="12.40" y="3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="18.60" y="3.10" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-3.10" y="4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="6.20" y="4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="13.95" y="4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="17.05" y="4.65" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-12.40" y="6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-1.55" y="6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="7.75" y="6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="15.50" y="6.20" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-13.95" y="7.75" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="9.30" y="7.75" width="1.63" height="1.63" fill="#f4f2ea"/>
+      <rect x="-15.50" y="9.30" width="1.63" height="1.63" fill="#f4f2ea"/>
+    </g>
+    <animateMotion dur="21.62s" repeatCount="indefinite" rotate="auto" calcMode="linear"
+      keyPoints="0.0000;0.0000;0.1304;0.1304;0.2607;0.2607;0.5000;0.5000;0.6304;0.6304;0.7607;0.7607;1.0000" keyTimes="0.0000;0.0763;0.1470;0.2233;0.2940;0.3703;0.5000;0.5763;0.6470;0.7233;0.7940;0.8703;1.0000" keySplines="0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1;0 0 1 1">
+      <mpath href="#ant-track"/>
+    </animateMotion>
+  </g>
 </svg>

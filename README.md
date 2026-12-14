@@ -38,10 +38,10 @@ O projeto nasceu na **Abyssal's Pixel Game Jam #7** (tema *"No one sees you"*) p
 
 <div align="center">
 
-<img src="docs/media/earth-explosion.gif" width="60%" alt="Animação pixel art da explosão final da Terra">
+<img src="docs/media/gameplay.gif" width="100%" alt="Gameplay de they cAN'T see Us com a colônia caminhando pelo tapete entre sapatos, açúcar e objetos empurráveis">
 
-<img src="docs/media/start-screen.jpg" width="49%" alt="Tela inicial they c'Ant see Us"> <img src="docs/media/gameplay-colony.jpg" width="49%" alt="Colônia de formigas saindo da fresta no tapete">
-<img src="docs/media/gameplay-action.jpg" width="49%" alt="Colônia desviando da sombra de um sapato gigante"> <img src="docs/media/final-scene.jpg" width="49%" alt="Cena final no Salão Oval com o botão vermelho">
+<img src="docs/media/gameplay-colony.jpg" width="49%" alt="Colônia de formigas saindo da fresta na parede para o tapete"> <img src="docs/media/gameplay-action.jpg" width="49%" alt="Colônia desviando da sombra gigante de um sapato">
+<img src="docs/media/03-recruit-push.jpg" width="49%" alt="Colônia explorando trecho com açúcar, borracha, sapato e bolas de papel"> <img src="docs/media/final-scene.jpg" width="49%" alt="Cena final no Salão Oval com o botão vermelho">
 
 </div>
 
