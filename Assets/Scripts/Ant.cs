@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 public class Ant : MonoBehaviour
 {
-    private MasterAntMovement m_Movement;
     [SerializeField]
     private float maxSpeed;
     [SerializeField]
@@ -48,10 +47,6 @@ public class Ant : MonoBehaviour
     private GameObject lastAntToJoin;
     private GameObject lastPushable;
 
-    private void Awake()
-    {
-        m_Movement = GetComponent<MasterAntMovement>();
-    }
     void Start()
     {
        walkAudioStarted = false;

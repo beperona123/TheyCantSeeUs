@@ -14,7 +14,7 @@ public class ColisaoComPlayer : MonoBehaviour
 
     private void Start()
     {
-        // Obtém o componente Animator do painel End of the World
+        // ObtÃ©m o componente Animator do painel End of the World
         endOfTheWorldAnimator = endOfTheWorldPanel.GetComponent<Animator>();
     }
 
@@ -40,7 +40,7 @@ public class ColisaoComPlayer : MonoBehaviour
         // Ativa o painel "End of the World"
         endOfTheWorldPanel.SetActive(true);
 
-        // Inicia a animação de fade in no painel
+        // Inicia a animaÃ§Ã£o de fade in no painel
         endOfTheWorldAnimator.SetTrigger("FadeIn");
 
     }

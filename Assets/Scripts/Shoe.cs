@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
-using static UnityEngine.RuleTile.TilingRuleOutput;
 
 public class Shoe : MonoBehaviour
 {
@@ -151,7 +149,7 @@ public class Shoe : MonoBehaviour
             SetStompingState();
             animator.SetTrigger("stomp");
             audioS.Play();
-            rBody.velocity = Vector3.zero;
+            rBody.linearVelocity = Vector2.zero;
             col.enabled = true;
 
         }
@@ -165,7 +163,7 @@ public class Shoe : MonoBehaviour
         if (spriteRend.color.a >= maxShadowAlpha - 0.1f)
         {
             animator.SetTrigger("lower");
-            rBody.velocity = Vector3.zero;
+            rBody.linearVelocity = Vector2.zero;
             SetLoweringState();
         }
     }
