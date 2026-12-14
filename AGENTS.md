@@ -8,5 +8,5 @@
 - Mantenha o repositório **privado** até confirmação explícita do usuário para torná-lo público.
 
 ## Convenções Unity e Git
-- Preserve os arquivos `.meta` ao mover, renomear ou remover itens em `Assets/` (preferencialmente via Unity Editor `2022.3.9f1`).
-- Valide mudanças que alterem referências de componentes em cenas (`.unity`) ou prefabs (`.prefab`) no Unity Editor `2022.3.9f1`.
+- Preserve os arquivos `.meta` ao mover, renomear ou remover itens em `Assets/` (preferencialmente via Unity Editor `6000.7.0f1`).
+- Valide mudanças que alterem referências de componentes em cenas (`.unity`) ou prefabs (`.prefab`) no Unity Editor `6000.7.0f1`.

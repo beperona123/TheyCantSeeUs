@@ -1,0 +1,62 @@
+# Default text normalization
+* text=auto eol=lf
+
+# C# & text source files
+*.cs text diff=csharp eol=lf
+*.shader text eol=lf
+*.cginc text eol=lf
+*.hlsl text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.xml text eol=lf
+*.asmdef text eol=lf
+*.asmref text eol=lf
+*.uxml text eol=lf
+*.uss text eol=lf
+
+# Unity YAML assets (text, LF, collapse noisy diffs on GitHub)
+*.unity text eol=lf merge=unityyamlmerge linguist-generated
+*.prefab text eol=lf merge=unityyamlmerge linguist-generated
+*.asset text eol=lf merge=unityyamlmerge linguist-generated
+*.mat text eol=lf merge=unityyamlmerge linguist-generated
+*.meta text eol=lf linguist-generated
+*.anim text eol=lf merge=unityyamlmerge linguist-generated
+*.controller text eol=lf merge=unityyamlmerge linguist-generated
+*.overrideController text eol=lf merge=unityyamlmerge linguist-generated
+*.physicMaterial text eol=lf merge=unityyamlmerge linguist-generated
+*.physicsMaterial2D text eol=lf merge=unityyamlmerge linguist-generated
+*.renderTexture text eol=lf merge=unityyamlmerge linguist-generated
+*.spriteatlas text eol=lf merge=unityyamlmerge linguist-generated
+*.spriteatlasv2 text eol=lf merge=unityyamlmerge linguist-generated
+*.inputactions text eol=lf linguist-generated
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.bmp binary
+*.tga binary
+*.tif binary
+*.tiff binary
+*.psd binary
+*.exr binary
+*.hdr binary
+
+# Audio & Video
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.aif binary
+*.aiff binary
+*.mp4 binary
+*.webm binary
+
+# Fonts & Archives
+*.ttf binary
+*.otf binary
+*.zip binary
+*.pdf binary
+*.dll binary
