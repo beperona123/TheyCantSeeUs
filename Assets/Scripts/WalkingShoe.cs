@@ -1,285 +1,287 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class WalkingShoe : MonoBehaviour
+namespace TheyCantSeeUs
 {
-   
-    private float maxShadowAlpha;
-    private float shoeScale;
-    private float maxShadowScale;
-    private float minShadowScale;
-    private float initialLegSpeed;
-    private int steps;
-    private bool walking;
+    /// <summary>
+    /// Controls an individual shoe belonging to a WalkingPerson hazard.
+    /// </summary>
+    [RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer), typeof(Animator))]
+    [RequireComponent(typeof(PolygonCollider2D), typeof(AudioSource))]
+    public class WalkingShoe : MonoBehaviour
+    {
+        private const float ShadowPeakAlpha = 0.9f;
+        private const float MaxShadowScaleMultiplier = 4f;
+        private const float MinShadowScaleMultiplier = 2f;
 
-    private Color almostOpaqueColor;
-    private PolygonCollider2D col;
-    private SpriteRenderer spriteRend;
-    private Animator animator;
-    private Rigidbody2D rBody;
-    private AudioSource audioS;
-
-    private float legSpeed;
-    private float shadowDuration;
-    private float loweringAndRaisingDuration;
-    private float waitingDuration;
-    private int stepsToDestroy;
-
-    public void StartWalking()
-    {
-        walking = true;
-    }
-    public void StopWalking()
-    {
-        walking = false;
-    }
-
-    public void Hide()
-    {
-        spriteRend.enabled = false;
-    }
-    public void Show()
-    {
-        spriteRend.enabled = true;
-    }
-
-    public void SetWalkingParamaters(float legD, float shadowD, float loweringAndRaisingD, float waitingD, int maxstepsToDestroy)
-    {
-        this.legSpeed = legD;
-        this.shadowDuration = shadowD;
-        this.loweringAndRaisingDuration = loweringAndRaisingD;
-        waitingDuration = waitingD;
-        stepsToDestroy = maxstepsToDestroy;
-        initialLegSpeed = legD;
-    }
-    public enum ShoeStates
-    {
-        OnTheGround,
-        ShadowForming,
-        Lowering,
-        Stomping,
-        Raising,
-        ShadowUnforming,
-        Waiting
-    }
-
-    private ShoeStates curState;
-    public ShoeStates CurState
-    {
-        get
+        public enum ShoeStates
         {
-            return this.curState;
+            OnTheGround,
+            ShadowForming,
+            Lowering,
+            Stomping,
+            Raising,
+            ShadowUnforming,
+            Waiting
         }
-    }
 
-    private void Awake()
-    {
-        rBody = GetComponent<Rigidbody2D>();
-        spriteRend = GetComponent<SpriteRenderer>();
-        animator = GetComponent<Animator>();
-        col = GetComponent<PolygonCollider2D>();
-        audioS = GetComponent<AudioSource>();
-    }
-    void Start()
-    {
-        shoeScale = Mathf.Abs(transform.localScale.x);
-        col.enabled = false;
-        col.isTrigger = false;
-        maxShadowScale = 4 * shoeScale;
-        minShadowScale = 2 * shoeScale;
-        almostOpaqueColor = GetColorWithAlpha(spriteRend.color, 0.9f);
-    }
+        private PolygonCollider2D polygonCollider;
+        private SpriteRenderer spriteRenderer;
+        private Animator animator;
+        private Rigidbody2D rBody;
+        private AudioSource audioSource;
 
-    void FixedUpdate()
-    {
-        if(walking)
+        private Color almostOpaqueColor;
+        private ShoeStates curState;
+        private float shoeScale;
+        private float maxShadowScale;
+        private float minShadowScale;
+        private float initialLegSpeed;
+        private float legSpeed;
+        private float shadowDuration;
+        private float loweringAndRaisingDuration;
+        private float waitingDuration;
+        private int stepsToDestroy;
+        private int steps;
+        private bool walking;
+
+        public ShoeStates CurState => curState;
+
+        private void Awake()
         {
-            CheckToMoveForward();
+            rBody = GetComponent<Rigidbody2D>();
+            spriteRenderer = GetComponent<SpriteRenderer>();
+            animator = GetComponent<Animator>();
+            polygonCollider = GetComponent<PolygonCollider2D>();
+            audioSource = GetComponent<AudioSource>();
         }
-        
-    }
-    public void IncreaseLegSpeed()
-    {
-        legSpeed = initialLegSpeed * 2;
-    }
-    public void ReduceLegSpeed()
-    {
-        legSpeed = initialLegSpeed * 0.5f;
-    }
 
-    public void NormalizeLegSpeed()
-    {
-        legSpeed = initialLegSpeed;
-    }
-
-
-    Color GetColorWithAlpha(Color color, float a)
-    {
-        Color finalColor = new Color(color.r, color.g, color.b, a);
-        return finalColor;
-    }
-    void CheckToMoveForward()
-    {
-        if (curState != ShoeStates.OnTheGround && curState != ShoeStates.Lowering && curState != ShoeStates.Raising && curState != ShoeStates.Stomping)
+        private void Start()
         {
-            GoForward(legSpeed);
+            shoeScale = Mathf.Abs(transform.localScale.x);
+            polygonCollider.enabled = false;
+            polygonCollider.isTrigger = false;
+            maxShadowScale = MaxShadowScaleMultiplier * shoeScale;
+            minShadowScale = MinShadowScaleMultiplier * shoeScale;
+            almostOpaqueColor = WithAlpha(spriteRenderer.color, ShadowPeakAlpha);
         }
-    }
-    private IEnumerator RaiseShoe(float timeToComplete)
-    {
-        float interpolation = 0.0f;
-        float rate = 1.0f/ timeToComplete;
-        Vector3 startScale = Vector3.one * shoeScale;
-        Vector3 endScale = Vector3.one * minShadowScale;
-        while (interpolation < 1.0)
-        {
-            interpolation += Time.deltaTime * rate;
-            transform.localScale = Vector3.Lerp(startScale, endScale, interpolation);
-            yield return null;
-        }
-        SetShadowUnformingState();
-    }
-    private IEnumerator UnformShadow(float timeToComplete)
-    {
-        float interpolation = 0.0f;
-        float rate = 1.0f / timeToComplete;
-        Vector3 startScale = Vector3.one * minShadowScale;
-        Vector3 endScale = Vector3.one * maxShadowScale;
-        Color startColor = spriteRend.color;
-        Color endColor = GetColorWithAlpha(spriteRend.color, 0);
-        while (interpolation < 1.0)
-        {
-            interpolation += Time.deltaTime * rate;
-            spriteRend.color = Color.Lerp(startColor, endColor, interpolation);
-            transform.localScale = Vector3.Lerp(startScale, endScale, interpolation);
-            yield return null;
-        }
-        SetWaitingState();
-    }
 
-    private IEnumerator WaitToShow(float timeToComplete, int stepsToDestroy)
-    {
-        ShowShadow();
-        if (steps == stepsToDestroy)
+        private void FixedUpdate()
         {
-            Destroy(this.gameObject);
-        }
-        yield return new WaitForSeconds(timeToComplete);
-        SetShadowFormingState();
-    }
-    private IEnumerator FormShadow(float timeToComplete)
-    {
-        float interpolation = 0.0f;
-        float rate = 1.0f / timeToComplete;
-        Vector3 startScale = Vector3.one * maxShadowScale;
-        Vector3 endScale = Vector3.one * minShadowScale;
-        Color startColor = spriteRend.color;
-        Color endColor = almostOpaqueColor;
-        while (interpolation < 1.0)
-        {
-            interpolation += Time.deltaTime * rate;
-            spriteRend.color = Color.Lerp(startColor, endColor, interpolation);
-            transform.localScale = Vector3.Lerp(startScale, endScale, interpolation);
-            yield return null;
-        }
-        SetLoweringState();
-    }
-    private IEnumerator LowerShoe(float timeToComplete)
-    {
-       
-        float interpolation = 0.0f;
-        float rate = 1.0f / timeToComplete;
-        Vector3 startScale = Vector3.one * minShadowScale;
-        Vector3 endScale = Vector3.one * shoeScale;
-        while (interpolation < 1.0)
-        {
-            interpolation += Time.deltaTime * rate;
-            transform.localScale = Vector3.Lerp(startScale, endScale, interpolation);
-            yield return null;
-        }
-        SetStompingState();
-    }
-
-    private void GoForward(float legSpeed)
-    {
-        Vector3 curVelocity = transform.up * legSpeed * Time.deltaTime;
-        Vector3 nextPos = this.transform.position + curVelocity;
-        rBody.MovePosition(nextPos);
-    }
-    public void SetOnTheGroundState()
-    {
-        NormalizeLegSpeed();
-        col.enabled = true;
-        col.isTrigger = false;
-        curState = ShoeStates.OnTheGround;
-        ShowShoe();
-    }
-    public void SetRaisingState()
-    {
-        curState = ShoeStates.Raising;
-        ShowShoe();
-        col.isTrigger = false;
-        col.enabled = false;
-        StartCoroutine(RaiseShoe(loweringAndRaisingDuration));
-
-    }
-    public void SetShadowUnformingState()
-    {
-        ShowShadow();
-        curState = ShoeStates.ShadowUnforming;
-        StartCoroutine(UnformShadow(shadowDuration));
-    }
-    public void SetWaitingState()
-    {
-        curState = ShoeStates.Waiting;
-        spriteRend.color = GetColorWithAlpha(spriteRend.color, 0);
-        StartCoroutine(WaitToShow(waitingDuration, stepsToDestroy));
-    }
-    public void SetShadowFormingState()
-    {
-        ShowShadow();
-        curState = ShoeStates.ShadowForming;
-        StartCoroutine(FormShadow(shadowDuration));
-    }
-    public void SetLoweringState()
-    {
-        curState = ShoeStates.Lowering;
-        spriteRend.color = GetColorWithAlpha(spriteRend.color, 1);
-        ShowShoe();
-        rBody.linearVelocity = Vector2.zero;
-        StartCoroutine(LowerShoe(loweringAndRaisingDuration));
-    }
-    public void SetStompingState()
-    {
-        col.enabled = true;
-        col.isTrigger = true;
-        curState = ShoeStates.Stomping;
-        animator.SetTrigger("stomp");
-        audioS.Play();
-        rBody.linearVelocity = Vector2.zero;
-        steps++;
-    }
-    private void ShowShadow()
-    {
-        animator.SetBool("isShadow", true);
-    }
-
-    private void ShowShoe()
-    {
-        animator.SetBool("isShadow", false);
-    }
-    private void OnTriggerEnter2D(Collider2D col)
-    {
-
-        if (col.CompareTag("Player"))
-        {      
-            if (curState == ShoeStates.Stomping)
+            if (walking)
             {
-                if (col.TryGetComponent<Ant>(out var ant))
-                    ant.LoseAnt();
+                MoveIfAirborne();
             }
         }
-    }
 
+        public void StartWalking() => walking = true;
+
+        public void StopWalking() => walking = false;
+
+        public void Hide() => spriteRenderer.enabled = false;
+
+        public void Show() => spriteRenderer.enabled = true;
+
+        public void SetWalkingParameters(
+            float legSpeedValue,
+            float shadowDurationValue,
+            float loweringAndRaisingDurationValue,
+            float waitingDurationValue,
+            int maxStepsToDestroy)
+        {
+            legSpeed = legSpeedValue;
+            shadowDuration = shadowDurationValue;
+            loweringAndRaisingDuration = loweringAndRaisingDurationValue;
+            waitingDuration = waitingDurationValue;
+            stepsToDestroy = maxStepsToDestroy;
+            initialLegSpeed = legSpeedValue;
+        }
+
+        public void IncreaseLegSpeed() => legSpeed = initialLegSpeed * 2f;
+
+        public void ReduceLegSpeed() => legSpeed = initialLegSpeed * 0.5f;
+
+        public void NormalizeLegSpeed() => legSpeed = initialLegSpeed;
+
+        private void MoveIfAirborne()
+        {
+            if (curState != ShoeStates.OnTheGround
+                && curState != ShoeStates.Lowering
+                && curState != ShoeStates.Raising
+                && curState != ShoeStates.Stomping)
+            {
+                Vector2 displacement = (Vector2)transform.up * (legSpeed * Time.fixedDeltaTime);
+                rBody.MovePosition(rBody.position + displacement);
+            }
+        }
+
+        private IEnumerator RaiseShoe(float duration)
+        {
+            yield return InterpolateScale(Vector3.one * shoeScale, Vector3.one * minShadowScale, duration);
+            SetShadowUnformingState();
+        }
+
+        private IEnumerator UnformShadow(float duration)
+        {
+            yield return InterpolateScaleAndColor(
+                Vector3.one * minShadowScale,
+                Vector3.one * maxShadowScale,
+                spriteRenderer.color,
+                WithAlpha(spriteRenderer.color, 0f),
+                duration);
+            SetWaitingState();
+        }
+
+        private IEnumerator WaitToShow(float duration, int maxSteps)
+        {
+            ShowShadow();
+            if (steps == maxSteps)
+            {
+                Destroy(gameObject);
+                yield break;
+            }
+
+            yield return new WaitForSeconds(duration);
+            SetShadowFormingState();
+        }
+
+        private IEnumerator FormShadow(float duration)
+        {
+            yield return InterpolateScaleAndColor(
+                Vector3.one * maxShadowScale,
+                Vector3.one * minShadowScale,
+                spriteRenderer.color,
+                almostOpaqueColor,
+                duration);
+            SetLoweringState();
+        }
+
+        private IEnumerator LowerShoe(float duration)
+        {
+            yield return InterpolateScale(Vector3.one * minShadowScale, Vector3.one * shoeScale, duration);
+            SetStompingState();
+        }
+
+        private IEnumerator InterpolateScale(Vector3 startScale, Vector3 endScale, float duration)
+        {
+            if (duration <= 0f)
+            {
+                transform.localScale = endScale;
+                yield break;
+            }
+
+            float t = 0f;
+            float rate = 1f / duration;
+            while (t < 1f)
+            {
+                t = Mathf.Min(1f, t + Time.deltaTime * rate);
+                transform.localScale = Vector3.Lerp(startScale, endScale, t);
+                yield return null;
+            }
+        }
+
+        private IEnumerator InterpolateScaleAndColor(
+            Vector3 startScale,
+            Vector3 endScale,
+            Color startColor,
+            Color endColor,
+            float duration)
+        {
+            if (duration <= 0f)
+            {
+                transform.localScale = endScale;
+                spriteRenderer.color = endColor;
+                yield break;
+            }
+
+            float t = 0f;
+            float rate = 1f / duration;
+            while (t < 1f)
+            {
+                t = Mathf.Min(1f, t + Time.deltaTime * rate);
+                spriteRenderer.color = Color.Lerp(startColor, endColor, t);
+                transform.localScale = Vector3.Lerp(startScale, endScale, t);
+                yield return null;
+            }
+        }
+
+        // Invoked by Animation Events at the end of stomp clips (highHeel_stomp, shoe1_Stomp, sneakers_Stomp).
+        public void SetOnTheGroundState()
+        {
+            NormalizeLegSpeed();
+            polygonCollider.enabled = true;
+            polygonCollider.isTrigger = false;
+            curState = ShoeStates.OnTheGround;
+            ShowShoe();
+        }
+
+        public void SetRaisingState()
+        {
+            curState = ShoeStates.Raising;
+            ShowShoe();
+            polygonCollider.isTrigger = false;
+            polygonCollider.enabled = false;
+            StartCoroutine(RaiseShoe(loweringAndRaisingDuration));
+        }
+
+        public void SetShadowUnformingState()
+        {
+            ShowShadow();
+            curState = ShoeStates.ShadowUnforming;
+            StartCoroutine(UnformShadow(shadowDuration));
+        }
+
+        public void SetWaitingState()
+        {
+            curState = ShoeStates.Waiting;
+            spriteRenderer.color = WithAlpha(spriteRenderer.color, 0f);
+            StartCoroutine(WaitToShow(waitingDuration, stepsToDestroy));
+        }
+
+        public void SetShadowFormingState()
+        {
+            ShowShadow();
+            curState = ShoeStates.ShadowForming;
+            StartCoroutine(FormShadow(shadowDuration));
+        }
+
+        public void SetLoweringState()
+        {
+            curState = ShoeStates.Lowering;
+            spriteRenderer.color = WithAlpha(spriteRenderer.color, 1f);
+            ShowShoe();
+            rBody.linearVelocity = Vector2.zero;
+            StartCoroutine(LowerShoe(loweringAndRaisingDuration));
+        }
+
+        public void SetStompingState()
+        {
+            polygonCollider.enabled = true;
+            polygonCollider.isTrigger = true;
+            curState = ShoeStates.Stomping;
+            animator.SetTrigger(GameConstants.AnimatorParams.Stomp);
+            audioSource.Play();
+            rBody.linearVelocity = Vector2.zero;
+            steps++;
+        }
+
+        private void ShowShadow() => animator.SetBool(GameConstants.AnimatorParams.IsShadow, true);
+
+        private void ShowShoe() => animator.SetBool(GameConstants.AnimatorParams.IsShadow, false);
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (curState == ShoeStates.Stomping
+                && other.CompareTag(GameConstants.Tags.Player)
+                && other.TryGetComponent<Ant>(out var ant))
+            {
+                ant.LoseAnt();
+            }
+        }
+
+        private static Color WithAlpha(Color color, float alpha)
+        {
+            return new Color(color.r, color.g, color.b, alpha);
+        }
+    }
 }

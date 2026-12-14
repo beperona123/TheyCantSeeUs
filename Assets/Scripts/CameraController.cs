@@ -1,20 +1,25 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
-public class CameraController : MonoBehaviour
+namespace TheyCantSeeUs
 {
-    [SerializeField]
-    private Transform antTrans;
-    void Start()
+    /// <summary>
+    /// Follows the lead ant in LateUpdate so camera movement runs after physics updates.
+    /// </summary>
+    public class CameraController : MonoBehaviour
     {
-        
-    }
+        private const float CameraZOffset = -10f;
 
-    
-    void Update()
-    {
-        transform.position = new Vector3(antTrans.position.x, antTrans.position.y,-10 );
+        [SerializeField] private Transform antTrans;
+
+        private void LateUpdate()
+        {
+            if (antTrans == null)
+            {
+                return;
+            }
+
+            Vector3 targetPosition = antTrans.position;
+            transform.position = new Vector3(targetPosition.x, targetPosition.y, CameraZOffset);
+        }
     }
 }

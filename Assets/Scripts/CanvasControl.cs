@@ -1,52 +1,50 @@
-using UnityEngine;
-using UnityEngine.UI;
 using System.Collections;
+using UnityEngine;
 
-public class CanvasControl : MonoBehaviour
+namespace TheyCantSeeUs
 {
-    public CanvasGroup canvasGroup;
-    public float fadeDuration = 1.0f;
-    public float delayBeforeFade = 5.0f;
-
-    private void Start()
+    /// <summary>
+    /// Fades out an introductory CanvasGroup overlay after an initial delay.
+    /// </summary>
+    [RequireComponent(typeof(CanvasGroup))]
+    public class CanvasControl : MonoBehaviour
     {
-        // Certifique-se de que o CanvasGroup esteja definido
-        if (canvasGroup == null)
+        [SerializeField] private CanvasGroup canvasGroup;
+        [SerializeField] private float fadeDuration = 1.0f;
+        [SerializeField] private float delayBeforeFade = 5.0f;
+
+        private void Awake()
         {
-            canvasGroup = GetComponent<CanvasGroup>();
+            if (canvasGroup == null)
+            {
+                canvasGroup = GetComponent<CanvasGroup>();
+            }
         }
 
-        // Inicie o processo após o atraso especificado
-        Invoke("StartFadeOut", delayBeforeFade);
-    }
-
-    private void StartFadeOut()
-    {
-        StartCoroutine(FadeOut());
-    }
-
-    private IEnumerator FadeOut()
-    {
-        float startAlpha = canvasGroup.alpha;
-        float timer = 0f;
-
-        while (timer < fadeDuration)
+        private void Start()
         {
-            timer += Time.deltaTime;
-            canvasGroup.alpha = Mathf.Lerp(startAlpha, 0f, timer / fadeDuration);
-            yield return null;
+            StartCoroutine(FadeOutAfterDelay());
         }
 
-        // Garanta que o alpha seja 0
-        canvasGroup.alpha = 0f;
+        private IEnumerator FadeOutAfterDelay()
+        {
+            yield return new WaitForSeconds(delayBeforeFade);
 
-        // Desabilite o CanvasGroup (e, portanto, o painel)
-        canvasGroup.interactable = false;
-        canvasGroup.blocksRaycasts = false;
+            float startAlpha = canvasGroup.alpha;
+            if (fadeDuration > 0f)
+            {
+                float timer = 0f;
+                while (timer < fadeDuration)
+                {
+                    timer += Time.deltaTime;
+                    canvasGroup.alpha = Mathf.Lerp(startAlpha, 0f, timer / fadeDuration);
+                    yield return null;
+                }
+            }
+
+            canvasGroup.alpha = 0f;
+            canvasGroup.interactable = false;
+            canvasGroup.blocksRaycasts = false;
+        }
     }
 }
-
-
-
-
-

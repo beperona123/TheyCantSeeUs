@@ -1,90 +1,111 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-public class FadeController : MonoBehaviour
+
+namespace TheyCantSeeUs
 {
-    private Image fader;
-    private bool fading;
-    private bool fadeIn;
-    private bool waiting;
-    private bool addingAnt;
-    [SerializeField]
-    private float fadeSpeed;
-    [SerializeField]
-    private float blackScreenTime;
-    [SerializeField]
-    private Ant antScript;
+    /// <summary>
+    /// Handles full-screen fade transitions when adding or losing a colony ant.
+    /// </summary>
+    [RequireComponent(typeof(Image))]
+    public class FadeController : MonoBehaviour
+    {
+        private const float FadeOutThreshold = 0.95f;
+        private const float FadeInThreshold = 0.05f;
 
-    void Start()
-    {
-        fader = GetComponent<Image>();
-        fader.color = GetColorWithAlpha(fader.color, 0);
-        waiting = false;
-    }
-    Color GetColorWithAlpha(Color color, float a)
-    {
-        Color finalColor = new Color(color.r, color.g, color.b, a);
-        return finalColor;
-    }
-    // Update is called once per frame
-    void Update()
-    {
-        TryFading();
-    }
+        [SerializeField] private float fadeSpeed;
+        [SerializeField] private float blackScreenTime;
+        [SerializeField] private Ant antScript;
 
-    private void TryFading()
-    {
-        if (fading && !waiting)
+        private Image fader;
+        private WaitForSeconds blackScreenWait;
+        private bool fading;
+        private bool fadeIn;
+        private bool waiting;
+        private bool addingAnt;
+
+        private void Awake()
         {
-            if (fadeIn )
+            fader = GetComponent<Image>();
+            blackScreenWait = new WaitForSeconds(blackScreenTime);
+        }
+
+        private void Start()
+        {
+            fader.color = WithAlpha(fader.color, 0f);
+            waiting = false;
+        }
+
+        private void Update()
+        {
+            TryFading();
+        }
+
+        private void TryFading()
+        {
+            if (!fading || waiting)
             {
-                fader.color = Color.Lerp(fader.color, GetColorWithAlpha(fader.color, 0), Time.deltaTime * fadeSpeed);
-                if (fader.color.a >= 0.9)
+                return;
+            }
+
+            if (fadeIn)
+            {
+                fader.color = Color.Lerp(fader.color, WithAlpha(fader.color, 0f), Time.deltaTime * fadeSpeed);
+                if (fader.color.a <= FadeInThreshold)
                 {
-                    fader.color = GetColorWithAlpha(fader.color, 0);
+                    fader.color = WithAlpha(fader.color, 0f);
                     fading = false;
                 }
             }
             else
             {
-                fader.color = Color.Lerp(fader.color, GetColorWithAlpha(fader.color, 1), Time.deltaTime * fadeSpeed);
-                if (fader.color.a >= 0.9)
+                fader.color = Color.Lerp(fader.color, WithAlpha(fader.color, 1f), Time.deltaTime * fadeSpeed);
+                if (fader.color.a >= FadeOutThreshold)
                 {
-                    fader.color = GetColorWithAlpha(fader.color, 1);
+                    fader.color = WithAlpha(fader.color, 1f);
                     StartCoroutine(WaitToFadeIn());
                 }
             }
         }
-    }
 
-    IEnumerator WaitToFadeIn()
-    {
-        waiting = true;
-        if(addingAnt)
+        private IEnumerator WaitToFadeIn()
         {
-            antScript.AddAnt();
+            waiting = true;
+
+            if (antScript != null)
+            {
+                if (addingAnt)
+                {
+                    antScript.AddAnt();
+                }
+                else
+                {
+                    antScript.DestroyLastAntAndRespawn();
+                }
+            }
+
+            yield return blackScreenWait;
+            fadeIn = true;
+            waiting = false;
         }
-        else
+
+        public void StartFadingToAdd()
         {
-            antScript.DestroyLastAntAndRespawn();
+            fading = true;
+            fadeIn = false;
+            addingAnt = true;
         }
-        yield return new WaitForSeconds(blackScreenTime);
-        fadeIn = true;
-        waiting = false;
-    }
-    public void StartFadingToAdd()
-    {
-        fading = true;
-        fadeIn = false;
-        addingAnt = true;
-    }
-    public void StartFadingToDestroy()
-    {
-        fading = true;
-        fadeIn = false;
-        addingAnt = false;
-    }
 
+        public void StartFadingToDestroy()
+        {
+            fading = true;
+            fadeIn = false;
+            addingAnt = false;
+        }
 
+        private static Color WithAlpha(Color color, float alpha)
+        {
+            return new Color(color.r, color.g, color.b, alpha);
+        }
+    }
 }
