@@ -38,10 +38,10 @@ The game was created for **Abyssal's Pixel Game Jam #7** (theme *"No one sees yo
 
 <div align="center">
 
-<img src="docs/media/earth-explosion.gif" width="60%" alt="Pixel art animation of the final Earth explosion">
+<img src="docs/media/gameplay.gif" width="100%" alt="they cAN'T see Us live gameplay showing the ant colony moving across the carpet past shoes, sugar, and pushable objects">
 
-<img src="docs/media/start-screen.jpg" width="49%" alt="they c'Ant see Us title screen"> <img src="docs/media/gameplay-colony.jpg" width="49%" alt="Ant colony emerging from the wall crack onto the carpet">
-<img src="docs/media/gameplay-action.jpg" width="49%" alt="Ant colony dodging a looming giant shoe shadow"> <img src="docs/media/final-scene.jpg" width="49%" alt="Final scene in the Oval Office with the red button">
+<img src="docs/media/gameplay-colony.jpg" width="49%" alt="Ant colony emerging from the wall crack onto the carpet"> <img src="docs/media/gameplay-action.jpg" width="49%" alt="Ant colony dodging a looming giant shoe shadow">
+<img src="docs/media/03-recruit-push.jpg" width="49%" alt="Ant colony crossing a section with sugar, eraser, dress shoe, and paper balls"> <img src="docs/media/final-scene.jpg" width="49%" alt="Final scene in the Oval Office with the red button">
 
 </div>
 
