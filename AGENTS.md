@@ -10,3 +10,19 @@
 ## Convenções Unity e Git
 - Preserve os arquivos `.meta` ao mover, renomear ou remover itens em `Assets/` (preferencialmente via Unity Editor `6000.7.0f1`).
 - Valide mudanças que alterem referências de componentes em cenas (`.unity`) ou prefabs (`.prefab`) no Unity Editor `6000.7.0f1`.
+
+## Documentação Viva (PT-BR)
+
+Toda documentação técnica deste repositório segue PT-BR (exceto `README.en.md` e `LICENSE`).
+
+| Área alterada no código | Documentação a atualizar |
+|---|---|
+| `Assets/Scenes/`, `GameConstants.cs`, `SceneController`, `FinalLevelTrigger`, `BackToStart`, `ProjectSettings/` | [`docs/arquitetura.md`](docs/arquitetura.md) |
+| `Ant*.cs`, `Shoe*.cs`, `Walking*.cs`, `Pushable.cs`, `Fade*.cs`, `PreFabs/` | [`docs/sistemas.md`](docs/sistemas.md) |
+| Mecânica, controles ou créditos de áudio | `README.md` e `README.en.md` (manter PT/EN em sincronia) |
+
+- **Ao entregar feature ou mudança arquitetural:** atualize no mesmo PR os documentos mapeados acima.
+- **Manutenção contínua:** se notar divergência entre documentação e código, corrija o documento junto.
+- **Sem excesso de arquivos:** agrupe por domínio em `docs/`; não crie um `.md` por entidade.
+- **Diagramas:** sempre em pixel art animada na identidade do projeto (SVG em `docs/media/`, variantes `-light` e `-dark`, grade de pixels única, paleta azul/vermelho do game loop, sprites reais de `Assets/Sprites/`). Não use Mermaid nem diagramas com aparência genérica.
+- **Créditos de terceiros:** todo áudio ou arte que não seja da BG Studios deve constar na tabela de créditos dos dois READMEs com autor, licença e fonte.

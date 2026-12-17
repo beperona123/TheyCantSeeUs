@@ -49,7 +49,7 @@ O projeto nasceu na **Abyssal's Pixel Game Jam #7** (tema *"No one sees you"*) p
 
 - **Movimentação e mira direcional:** a formiga líder avança e recua com velocidades distintas enquanto gira suavemente na direção do ponteiro do mouse.
 - **Crescimento dinâmico da colônia:** recrutar formigas dispersas pelo mapa adiciona seguidoras em fila, aumenta a massa física e expande o colisor do grupo proporcionalmente.
-- **Ameaças por telegrafia de sombra:** sapatos estáticos e pedestres em movimento formam sombras crescentes no chão antes de pisar, permitindo leitura de timing e esquiva.
+- **Ameaças por telegrafia de sombra:** sapatos patrulhando e pedestres em movimento formam sombras crescentes no chão antes de pisar, permitindo leitura de timing e esquiva.
 - **Pedestres com passos alternados:** um coordenador sincroniza o ciclo de dois sapatos (esquerda e direita) em sequência de sombra, descida, impacto e subida.
 - **Objetos empurráveis por limiar de força:** bloqueios físicos permanecem travados como corpos cinemáticos até que a colônia atinja o número mínimo de formigas necessário para movê-los.
 - **Efeitos de cenário:**
@@ -90,26 +90,16 @@ Quando um sapato em estado de impacto atinge a colônia, a última formiga segui
 
 ### Como os sistemas conversam
 
-```mermaid
-flowchart TB
-    ENTRADA["Entrada do jogador"]
-    AMBIENTE["Obstáculos e itens"]
-    PEDESTRES["Sapatos e pedestres"]
+<div align="center">
 
-    subgraph NUCLEO["Núcleo de gameplay"]
-        direction LR
-        COLONIA["Colônia de formigas"]
-        EMPURRAR["Objetos empurráveis"]
-        TRANSICAO["Fades e cenas"]
-    end
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/systems-pt-dark.svg">
+  <img src="docs/media/systems-pt-light.svg" alt="Entrada, obstáculos e sapatos alimentam a colônia, que verifica a força dos objetos empurráveis e aciona fades e cenas" width="100%">
+</picture>
 
-    ENTRADA -->|"move e mira"| COLONIA
-    AMBIENTE -->|"velocidade e recrutamento"| COLONIA
-    PEDESTRES -->|"dano por pisada"| COLONIA
-    COLONIA -->|"verifica força"| EMPURRAR
-    COLONIA -->|"troca de estado"| TRANSICAO
-    EMPURRAR -->|"gatilho final"| TRANSICAO
-```
+</div>
+
+Os detalhes de cada sistema e das cenas estão em [`docs/sistemas.md`](docs/sistemas.md) e [`docs/arquitetura.md`](docs/arquitetura.md).
 
 ## Decisões técnicas
 
@@ -135,14 +125,25 @@ Os scripts principais vivem em `Assets/Scripts/`, organizados sob o namespace `T
 - **BG Studios** — criado originalmente para a **Abyssal's Pixel Game Jam #7**
   - **Bernardo Perona** — Programação e Level Design
   - **Guilherme Souza** — Arte e Som
-- **Áudios de terceiros**
-  - *Spy* — **Ashbrg** (trilha principal)
-  - *Carry Me Again* — **GeeNerve** (trilha de encerramento)
-  - *Click SFX* (`413690__splatfreesound__click.mp3`) — **splatfreesound** (Freesound)
+- **Áudios de terceiros** — cada arquivo mantém a licença original indicada abaixo:
+
+| Arquivo | Obra e autor | Licença |
+| --- | --- | --- |
+| `Assets/Audio/Music/(maintheme)Ashbrg - Spy.mp3` | *Spy* — **Ashbrg** (álbum *Music for Cats*), [Free Music Archive](https://freemusicarchive.org/music/Ashbrg/Music_for_Cats_1467/Spy/) | [CC BY-NC-ND 3.0](https://creativecommons.org/licenses/by-nc-nd/3.0/) |
+| `Assets/Audio/Music/(ending)GeeNerve - Carry Me Again.mp3` | *Carry Me Again* — **GeeNerve** (álbum *Suspense Dance Delights*), [Free Music Archive](https://freemusicarchive.org/music/GeeNerve/Suspense_Dance_Delights/07_Carry_Me_Again_64kb/) | [CC BY-NC-SA 3.0 US](https://creativecommons.org/licenses/by-nc-sa/3.0/us/) |
+| `Assets/Audio/ButtonClick/413690__splatfreesound__click.mp3` | *Click* — **SplatFreeSound**, [Freesound](https://freesound.org/people/splatfreesound/sounds/413690/) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `Assets/Audio/Sound Effects/formiga_mastigando.wav` | *Crunch* — **Mattias "MATTIX" Lahoud** (conta *LilMati*), [Freesound](https://freesound.org/people/LilMati/sounds/348112/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Assets/Audio/Sound Effects/empurrando_objeto.wav` | *Soft Stuff* — **Mattias "MATTIX" Lahoud** (conta *LilMati*), [Freesound](https://freesound.org/people/LilMati/sounds/516329/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Assets/Audio/Sound Effects/formiga_andando.wav` | *Bug's steps* — **Hawkeye_Sprout**, [Freesound](https://freesound.org/people/Hawkeye_Sprout/sounds/469042/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Assets/Audio/Sound Effects/pisado_inseto.wav` | *20110629.crush.02* — **dobroide**, [Freesound](https://freesound.org/people/dobroide/sounds/123503/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Assets/Audio/Sound Effects/hard_Stomp.wav` | *Hard Stomp Sound* — **phiIRaco**, [Freesound](https://freesound.org/people/phiIRaco/sounds/512483/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Assets/Audio/Sound Effects/people_Talking.mp3` | *People_Talking_Event_2* — **SMKoski02**, [Freesound](https://freesound.org/people/SMKoski02/sounds/876329/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Assets/Audio/Sound Effects/pisada_leve.mp3` | *Stomp studio bang* — **MyInnerWill**, [Freesound](https://freesound.org/people/MyInnerWill/sounds/709243/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Assets/AudioStartScreen/8 bit Chase.wav` | *Chase 8-Bit* — **Volvion**, [Freesound](https://freesound.org/people/Volvion/sounds/315717/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ## Licença
 
-Este projeto é distribuído sob a licença **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** — consulte o arquivo [LICENSE](LICENSE) para detalhes. Os áudios de terceiros listados em [Créditos](#créditos) pertencem aos seus respectivos autores.
+Este projeto é distribuído sob a licença **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** — consulte o arquivo [LICENSE](LICENSE) para detalhes. Os áudios de terceiros listados em [Créditos](#créditos) **não** estão sob essa licença: cada um mantém os termos da licença original do seu autor.
 
 ---
 
