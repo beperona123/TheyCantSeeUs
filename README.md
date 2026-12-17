@@ -6,6 +6,8 @@
 
 **Português** | [English](README.en.md)
 
+[![Jogue no itch.io](https://img.shields.io/badge/itch.io-jogue%20agora-C63028?style=flat-square&logo=itchdotio&logoColor=F4F6FB&labelColor=131D38)](https://bolamanx.itch.io/they-cant-see-us)
+
 ![Unity](https://img.shields.io/badge/Unity-6000.7.0f1-1E408C?style=flat-square&logo=unity&logoColor=F4F6FB&labelColor=131D38)
 ![C#](https://img.shields.io/badge/C%23-linguagem-1E408C?style=flat-square&labelColor=131D38)
 ![Windows](https://img.shields.io/badge/plataforma-Windows-1E408C?style=flat-square&labelColor=131D38)
@@ -59,7 +61,9 @@ O projeto nasceu na **Abyssal's Pixel Game Jam #7** (tema *"No one sees you"*) p
 
 ## Como jogar
 
-O jogo pode ser executado diretamente no **Unity Editor `6000.7.0f1`** ou em um build Standalone para **Windows**.
+**Jogue agora:** a versão da game jam está disponível no [itch.io](https://bolamanx.itch.io/they-cant-see-us).
+
+O jogo também pode ser executado diretamente no **Unity Editor `6000.7.0f1`** ou em um build Standalone para **Windows**.
 
 | Ação | Controle |
 | --- | --- |
