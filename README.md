@@ -63,7 +63,7 @@ O projeto nasceu na **Abyssal's Pixel Game Jam #7** (tema *"No one sees you"*) p
 
 **Jogue agora:** a versão da game jam está disponível no [itch.io](https://bolamanx.itch.io/they-cant-see-us).
 
-O jogo também pode ser executado diretamente no **Unity Editor `6000.7.0f1`** ou em um build Standalone para **Windows**.
+O jogo também pode ser executado diretamente no **Unity Editor `6000.7.0f1`** ou em um build Standalone para **Windows** — veja o [passo a passo para testar na sua Unity](docs/como-testar.md).
 
 | Ação | Controle |
 | --- | --- |
@@ -121,6 +121,8 @@ O repositório contém o projeto Unity completo (cenas, prefabs, sprites, anima�
 1. Instale o **Unity `6000.7.0f1`** pelo Unity Hub.
 2. Clone este repositório e abra a pasta raiz no Unity Hub.
 3. Abra a cena `Assets/Scenes/Start.unity` (primeira cena da ordem de build: `Start` -> `Game` -> `FinalScene`) e pressione **Play**.
+
+Passo a passo completo (instalação da Unity, primeira importação, controles, build e problemas comuns): [`docs/como-testar.md`](docs/como-testar.md).
 
 Os scripts principais vivem em `Assets/Scripts/`, organizados sob o namespace `TheyCantSeeUs` com o arquivo de montagem `TheyCantSeeUs.asmdef`.
 
