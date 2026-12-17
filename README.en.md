@@ -90,26 +90,16 @@ When a stomping shoe hits the colony, the trailing follower ant detaches with a 
 
 ### How the systems talk to each other
 
-```mermaid
-flowchart TB
-    INPUT["Player input"]
-    WORLD["Obstacles and pickups"]
-    HAZARDS["Shoes and pedestrians"]
+<div align="center">
 
-    subgraph CORE["Gameplay core"]
-        direction LR
-        COLONY["Ant colony"]
-        PUSHABLE["Pushable objects"]
-        FLOW["Fades and scenes"]
-    end
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/systems-en-dark.svg">
+  <img src="docs/media/systems-en-light.svg" alt="Input, obstacles and shoes feed the colony, which checks pushable strength and triggers fades and scene changes" width="100%">
+</picture>
 
-    INPUT -->|"move and aim"| COLONY
-    WORLD -->|"speed and recruits"| COLONY
-    HAZARDS -->|"stomp damage"| COLONY
-    COLONY -->|"check strength"| PUSHABLE
-    COLONY -->|"state transition"| FLOW
-    PUSHABLE -->|"ending trigger"| FLOW
-```
+</div>
+
+In-depth technical notes on each system and on the scene flow are in [`docs/sistemas.md`](docs/sistemas.md) and [`docs/arquitetura.md`](docs/arquitetura.md) (Portuguese).
 
 ## Technical decisions
 
@@ -135,14 +125,25 @@ Core gameplay scripts live in `Assets/Scripts/` under the `TheyCantSeeUs` namesp
 - **BG Studios** — originally created for **Abyssal's Pixel Game Jam #7**
   - **Bernardo Perona** — Programming & Level Design
   - **Guilherme Souza** — Art & Sound
-- **Third-party audio**
-  - *Spy* — **Ashbrg** (main theme)
-  - *Carry Me Again* — **GeeNerve** (ending theme)
-  - *Click SFX* (`413690__splatfreesound__click.mp3`) — **splatfreesound** (Freesound)
+- **Third-party audio** — each file keeps the original license shown below:
+
+| File | Work and author | License |
+| --- | --- | --- |
+| `Assets/Audio/Music/(maintheme)Ashbrg - Spy.mp3` | *Spy* — **Ashbrg** (album *Music for Cats*), [Free Music Archive](https://freemusicarchive.org/music/Ashbrg/Music_for_Cats_1467/Spy/) | [CC BY-NC-ND 3.0](https://creativecommons.org/licenses/by-nc-nd/3.0/) |
+| `Assets/Audio/Music/(ending)GeeNerve - Carry Me Again.mp3` | *Carry Me Again* — **GeeNerve** (album *Suspense Dance Delights*), [Free Music Archive](https://freemusicarchive.org/music/GeeNerve/Suspense_Dance_Delights/07_Carry_Me_Again_64kb/) | [CC BY-NC-SA 3.0 US](https://creativecommons.org/licenses/by-nc-sa/3.0/us/) |
+| `Assets/Audio/ButtonClick/413690__splatfreesound__click.mp3` | *Click* — **SplatFreeSound**, [Freesound](https://freesound.org/people/splatfreesound/sounds/413690/) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `Assets/Audio/Sound Effects/formiga_mastigando.wav` | *Crunch* — **Mattias "MATTIX" Lahoud** (account *LilMati*), [Freesound](https://freesound.org/people/LilMati/sounds/348112/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Assets/Audio/Sound Effects/empurrando_objeto.wav` | *Soft Stuff* — **Mattias "MATTIX" Lahoud** (account *LilMati*), [Freesound](https://freesound.org/people/LilMati/sounds/516329/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Assets/Audio/Sound Effects/formiga_andando.wav` | *Bug's steps* — **Hawkeye_Sprout**, [Freesound](https://freesound.org/people/Hawkeye_Sprout/sounds/469042/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Assets/Audio/Sound Effects/pisado_inseto.wav` | *20110629.crush.02* — **dobroide**, [Freesound](https://freesound.org/people/dobroide/sounds/123503/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Assets/Audio/Sound Effects/hard_Stomp.wav` | *Hard Stomp Sound* — **phiIRaco**, [Freesound](https://freesound.org/people/phiIRaco/sounds/512483/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Assets/Audio/Sound Effects/people_Talking.mp3` | *People_Talking_Event_2* — **SMKoski02**, [Freesound](https://freesound.org/people/SMKoski02/sounds/876329/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Assets/Audio/Sound Effects/pisada_leve.mp3` | *Stomp studio bang* — **MyInnerWill**, [Freesound](https://freesound.org/people/MyInnerWill/sounds/709243/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `Assets/AudioStartScreen/8 bit Chase.wav` | *Chase 8-Bit* — **Volvion**, [Freesound](https://freesound.org/people/Volvion/sounds/315717/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ## License
 
-This project is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** license — see [LICENSE](LICENSE) for details. Third-party audio assets listed under [Credits](#credits) remain the property of their respective authors.
+This project is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** license — see [LICENSE](LICENSE) for details. The third-party audio listed under [Credits](#credits) is **not** covered by that license: each file keeps the terms of its author's original license.
 
 ---
 
