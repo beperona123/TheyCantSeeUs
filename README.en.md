@@ -63,7 +63,7 @@ The game was created for **Abyssal's Pixel Game Jam #7** (theme *"No one sees yo
 
 **Play now:** the game jam version is available on [itch.io](https://bolamanx.itch.io/they-cant-see-us).
 
-The project also runs directly in **Unity Editor `6000.7.0f1`** or as a **Windows** Standalone build.
+The project also runs directly in **Unity Editor `6000.7.0f1`** or as a **Windows** Standalone build — see [Exploring the code](#exploring-the-code) for step-by-step instructions.
 
 | Action | Control |
 | --- | --- |
@@ -118,9 +118,14 @@ In-depth technical notes on each system and on the scene flow are in [`docs/sist
 
 This repository includes the full Unity project (scenes, prefabs, sprites, animations, audio, and C# scripts), ready to open and build locally:
 
-1. Install **Unity `6000.7.0f1`** via Unity Hub.
-2. Clone this repository and open the root folder in Unity Hub.
-3. Open `Assets/Scenes/Start.unity` (first scene in build order: `Start` -> `Game` -> `FinalScene`) and press **Play**.
+1. Install **Unity `6000.7.0f1`** via Unity Hub (*Installs → Install Editor*; if the version is not listed, use the [Unity download archive](https://unity.com/releases/editor/archive)). Do not upgrade the project to another version.
+2. Clone this repository: `git clone https://github.com/beperona123/TheyCantSeeUs.git`.
+3. In Unity Hub, choose *Projects → Add → Add project from disk* and select the repository **root folder** (the one containing `Assets/`, `Packages/` and `ProjectSettings/`), then open it with `6000.7.0f1`.
+4. Wait for the first import (the `Library/` folder is not versioned, so Unity reimports assets and restores packages; internet required).
+5. Open `Assets/Scenes/Start.unity` (first scene in build order: `Start` -> `Game` -> `FinalScene`), set the Game view to **16:9**, click inside it and press **Play**. Press `Enter` on the opening screen.
+6. Optional build: install the *Windows Build Support* module, then *File → Build Profiles → Windows → Build*.
+
+The project uses the classic Input Manager; keep *Active Input Handling* unchanged. A longer guide (in Portuguese) with common issues is in [`docs/como-testar.md`](docs/como-testar.md).
 
 Core gameplay scripts live in `Assets/Scripts/` under the `TheyCantSeeUs` namespace with `TheyCantSeeUs.asmdef`.
 

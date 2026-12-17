@@ -20,6 +20,7 @@ Toda documentação técnica deste repositório segue PT-BR (exceto `README.en.m
 | `Assets/Scenes/`, `GameConstants.cs`, `SceneController`, `FinalLevelTrigger`, `BackToStart`, `ProjectSettings/` | [`docs/arquitetura.md`](docs/arquitetura.md) |
 | `Ant*.cs`, `Shoe*.cs`, `Walking*.cs`, `Pushable.cs`, `Fade*.cs`, `PreFabs/` | [`docs/sistemas.md`](docs/sistemas.md) |
 | Mecânica, controles ou créditos de áudio | `README.md` e `README.en.md` (manter PT/EN em sincronia) |
+| Versão da Unity, pacotes, cenas do build ou controles | [`docs/como-testar.md`](docs/como-testar.md) |
 
 - **Ao entregar feature ou mudança arquitetural:** atualize no mesmo PR os documentos mapeados acima.
 - **Manutenção contínua:** se notar divergência entre documentação e código, corrija o documento junto.
